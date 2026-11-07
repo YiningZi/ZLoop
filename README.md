@@ -72,3 +72,5 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 -
 ```
 
 [GitHub Actions](https://github.com/YiningZi/ZLoop/actions) 对代码提交运行打包检查及 Blender 4.4.3 / 5.1.1 网格测试。推送与插件版本一致的 `vX.Y.Z` 标签后，通过验证的安装包和该版本说明会发布到 Releases。
+
+逐版变化见 [版本说明索引](docs/version-notes/README.md)。历史测试仅适用于其注明的版本和环境。

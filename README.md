@@ -6,6 +6,8 @@ Measure a selected closed edge loop and resize it to a target perimeter with loc
 
 ![Edge-loop measurement and resizing workflow](docs/images/feature-overview.png)
 
+[English interface reference](docs/INTERFACE_EN.md) — translations of the current Chinese controls.
+
 ### Quick start
 1. Download the ZLoop_Addon ZIP from Releases, not the source-code ZIP.
 2. In Blender 4.4+, install it via Edit → Preferences → Add-ons → Install from Disk.

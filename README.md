@@ -1,12 +1,22 @@
-# ZLoop 环线工具
+# ZLoop · Blender 环线周长测量与缩放
+
+**选中一条闭合边环**，测量周长并局部缩放。想在没有边环的位置画线测量？用 [ZLM](https://github.com/YiningZi/ZLM)。
+
+Measure a closed edge loop in Blender and resize it to a target circumference with local falloff. To measure between loops, draw a cross-section with [ZLM](https://github.com/YiningZi/ZLM).
+
+**[下载插件 · Download ZIP](https://github.com/YiningZi/ZLoop/releases/latest)** · [中文说明](#中文说明) · [English quick start](#english-quick-start) · [反馈 · Issues](https://github.com/YiningZi/ZLoop/issues)
+
+![ZLoop 功能示意：测量闭合环线，输入目标周长，进行局部平滑调整。 / Measure and resize a closed edge loop](docs/images/feature-overview.png)
+
+上图按操作顺序展示测量、目标周长缩放和局部衰减。图中 60 → 66 mm 是示例尺寸，模型为原理示意。详细说明见 [功能图解](docs/FEATURES.md)。
+
+## 中文说明
+
+### ZLoop 环线工具
 
 为 Blender 网格建模提供中文环线测量与周长调整。适合调整手指指围、管状网格截面等需要精确周长的局部位置。
 
 当前插件版本：**2.2.1**。最低声明版本：**Blender 4.4**。网格回归测试已在 **4.4.3 / 5.1.1** 通过。
-
-![ZLoop 功能示意：测量闭合环线，输入目标周长，进行局部平滑调整。](docs/images/feature-overview.png)
-
-上图按操作顺序展示测量、目标周长缩放和局部衰减。图中 60 → 66 mm 是示例尺寸，模型为原理示意。详细说明见 [功能图解](docs/FEATURES.md)。
 
 ## 安装
 
@@ -23,6 +33,12 @@
 3. 输入 **目标周长**，设置衰减参数，点击 **应用环线缩放**。需要撤销时按 **Ctrl + Z**。
 
 面板始终显示；缩放需要处于网格编辑模式并选中有效闭合环线。当前版本每次调整一条环线。
+
+### 用圆柱体试一次
+
+1. 新建公制场景，单位比例设为 1。添加半径 1 m、高 2 m、顶点数为 32 的圆柱体，保持默认朝向和缩放。
+2. 进入编辑模式，在竖边上用 `Ctrl+R` 添加 9 条等距水平环切线，右键取消滑移。切到边选择模式，取消全选，再用 Alt + 左键单击正中间的一条水平边，确保只选中这一圈。点击 **测量当前环线**。
+3. 预期周长约为 **6.273 m**，因为截面是正 32 边形。将 **目标周长** 设为 `6 m`，开启 **自动衰减**，点击 **应用环线缩放**，复测并检查两端是否保持原状。
 
 ## 局部影响控制
 
@@ -74,3 +90,18 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 -
 [GitHub Actions](https://github.com/YiningZi/ZLoop/actions) 对代码提交运行打包检查及 Blender 4.4.3 / 5.1.1 网格测试。推送与插件版本一致的 `vX.Y.Z` 标签后，通过验证的安装包和该版本说明会发布到 Releases。
 
 逐版变化见 [版本说明索引](docs/version-notes/README.md)。历史测试仅适用于其注明的版本和环境。
+
+## English quick start
+
+1. [Open the latest release](https://github.com/YiningZi/ZLoop/releases/latest) and download the asset named `ZLoop_Addon_<version>.zip`. Skip GitHub’s source archives.
+2. In Blender 4.4 or later, open **Edit → Preferences → Add-ons → Install from Disk** from the menu, select the ZIP and enable ZLoop. Press **N** in the 3D Viewport and open **ZLoop**. The controls are in Chinese. See the [English control guide](docs/INTERFACE_EN.md).
+3. In Edit Mode, select one closed edge loop. Click **测量当前环线** and check the perimeter in the status bar.
+4. Enter the target circumference (**目标周长**), enable automatic falloff (**自动衰减**) and click **应用环线缩放**. Measure again and inspect nearby geometry. Use **Ctrl+Z** to undo.
+
+### Try it on a cylinder
+
+Use metric units at unit scale 1. Add a vertical cylinder with 32 sides, radius 1 m and depth 2 m. In Edit Mode, add 9 evenly spaced horizontal loop cuts with **Ctrl+R**. Deselect everything, switch to Edge Select and Alt-click a horizontal edge at mid-height to select the center loop.
+
+Expect **6.273 m** for the 32-sided perimeter. Try a target of **6 m** with automatic falloff and check both ends after resizing. Connected falloff can reach nearby regions through shared geometry, including other fingers through the palm.
+
+[Report a problem](https://github.com/YiningZi/ZLoop/issues) · [Contributing (中文)](CONTRIBUTING.md) · [GPL-3.0-or-later](LICENSE)

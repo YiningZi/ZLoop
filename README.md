@@ -1,4 +1,24 @@
-# ZLoop 环线工具
+# ZLoop — Edge-loop circumference measurement and resizing for Blender
+
+Measure a selected closed edge loop and resize it to a target perimeter with local proportional falloff. Useful for organic modeling, finger sizing and tubular meshes.
+
+[Download ZLoop](https://github.com/YiningZi/ZLoop/releases/latest) · [中文说明](#中文说明) · [Report an issue](https://github.com/YiningZi/ZLoop/issues)
+
+![Edge-loop measurement and resizing workflow](docs/images/feature-overview.png)
+
+### Quick start
+1. Download the ZLoop_Addon ZIP from Releases, not the source-code ZIP.
+2. In Blender 4.4+, install it via Edit → Preferences → Add-ons → Install from Disk.
+3. Select a mesh, enter Edit Mode, select one complete closed edge loop and open ZLoop in the N-panel.
+4. Measure the loop, enter the target circumference, configure falloff and apply scaling.
+
+The add-on has a Chinese interface. Connected falloff follows mesh connectivity; an excessive radius may still affect neighboring regions. Regression tests are documented for Blender 4.4.3 and 5.1.1.
+
+Need to measure an arbitrary cross-section without selecting an existing edge loop? See [ZLM](https://github.com/YiningZi/ZLM).
+
+## 中文说明
+
+### ZLoop 环线工具
 
 为 Blender 网格建模提供中文环线测量与周长调整。适合调整手指指围、管状网格截面等需要精确周长的局部位置。
 
